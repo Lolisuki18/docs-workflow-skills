@@ -51,7 +51,7 @@ Resolve **full paths** (global prefix + controller prefix + method path + versio
 ### 3. Choose the format
 
 - **Hard stop** (skip when `docs-lifecycle` Phase 1 already approved this path): ask once for format (Markdown default for human reading/SDD tables, or OpenAPI 3.x), confirm target path (`docs/[<module>/]api/`), and confirm before overwriting existing files. Single-module repos omit `<module>/`.
-- Markdown: `docs/<module>/api/README.md` index + one file per resource group, or that `README.md` alone when < ~20 endpoints.
+- Markdown: `docs/<module>/api/README.md` index + one file per resource group, or that `README.md` alone when < ~20 endpoints (single-file `docs/api.md` is also fine for small standalone APIs with < ~10 endpoints).
 - OpenAPI: `docs/<module>/api/openapi.yaml`, OpenAPI 3.0.x or 3.1.x consistent with the repo's tooling. Use `components/schemas` for DTOs, `components/securitySchemes` for auth, shared `responses` for the error shape. Validate syntax if a validator is available; otherwise say it was not validated.
 
 ### 4. Markdown template per endpoint
