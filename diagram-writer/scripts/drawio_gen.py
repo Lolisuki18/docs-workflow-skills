@@ -187,7 +187,8 @@ def build(spec):
 def main():
     if len(sys.argv) != 3:
         print(__doc__); sys.exit(2)
-    spec = json.load(open(sys.argv[1], encoding='utf-8'))
+    with open(sys.argv[1], encoding='utf-8-sig') as f:
+        spec = json.load(f)
     xml = build(spec)
     import xml.dom.minidom as md
     md.parseString(xml)  # well-formedness check
