@@ -13,7 +13,7 @@ Five areas:
 ## Skill index
 
 <!-- skills:start -->
-**13 skills.** This index is generated from each `SKILL.md`; run `python scripts/readme-index.py` to refresh it.
+**14 skills.** This index is generated from each `SKILL.md`; run `python scripts/readme-index.py` to refresh it.
 
 | Skill | What it does |
 |---|---|
@@ -21,6 +21,7 @@ Five areas:
 | [`api-doc-writer`](api-doc-writer/SKILL.md) | Generates API specifications (Markdown or OpenAPI 3.x) by reading real routers, controllers, DTOs, validators and auth middleware |
 | [`changelog-release-notes-writer`](changelog-release-notes-writer/SKILL.md) | Writes CHANGELOG.md entries (Keep a Changelog format) and release notes from the real git history between two tags or commits |
 | [`diagram-writer`](diagram-writer/SKILL.md) | Draws software diagrams (Use Case, ERD, Sequence, Activity, State Machine, System Architecture) from real entities, migrations |
+| [`doc-review-writer`](doc-review-writer/SKILL.md) | Reviews existing documents (README, specs, proposals, ADRs, user guides, runbooks, SRS/SDD) for structure, clarity, completeness |
 | [`docs-lifecycle`](docs-lifecycle/SKILL.md) | Orchestrates documentation work in 4 phases (Discovery & Routing, Evidence Gathering, Drafting |
 | [`docs-sync-auditor`](docs-sync-auditor/SKILL.md) | Audits existing documentation (README, API docs, diagrams, SRS/SDD, User Guide) against the source code or the latest git diff, read-only by default |
 | [`pm-report-writer`](pm-report-writer/SKILL.md) | Writes SDLC project-management reports from the course templates |
