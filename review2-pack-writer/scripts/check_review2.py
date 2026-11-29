@@ -260,10 +260,12 @@ def main():
         ap.add_argument('--committed', type=int)
         a = ap.parse_args()
         need = min_tests(a.features, a.workflows, a.transitions, a.nfrs)
-        print(f'minimum = 3x{a.features} + {a.workflows} + {a.transitions} + {a.nfrs} = {need}; automated >= {math.ceil(need * 0.5)} at the minimum')
+        min_auto = math.ceil(need * 0.5)
+        print(f'minimum = 3x{a.features} + {a.workflows} + {a.transitions} + {a.nfrs} = {need}; automated >= {min_auto} at the minimum')
         if a.committed is not None:
             ok = a.committed >= need
-            print(f'committed {a.committed} -> {"OK" if ok else "BELOW MINIMUM"}; automated needed >= {math.ceil(a.committed * 0.5)}')
+            auto_needed = math.ceil(a.committed * 0.5) if ok else min_auto
+            print(f'committed {a.committed} -> {"OK" if ok else "BELOW MINIMUM"}; automated needed >= {auto_needed}')
             sys.exit(0 if ok else 1)
         return
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)

@@ -61,7 +61,7 @@ Fill sections in template order. Build the **traceability chain** and keep IDs s
 ### 4. Draft Report 4 (SDD)
 Template order, plus the mandatory Review 2 content:
 
-1. **Four mandatory diagrams** (call `diagram-writer`; code form Mermaid/PlantUML is the canonical source, `.drawio` optional):
+1. **Four mandatory diagrams** (call `diagram-writer`; code form Mermaid/PlantUML is the canonical source, `.drawio` optional; in single-file mode or when `docs/diagrams/` is not used, embed the Mermaid blocks inline):
    - System Overview / Architecture diagram (components, external services, main data flows).
    - **Logical ERD** + database design table; the DB script must match the ERD (verify both directions).
    - **State machine** for each main entity that has a lifecycle.
