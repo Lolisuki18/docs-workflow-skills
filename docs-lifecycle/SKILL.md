@@ -90,7 +90,7 @@ Pass the evidence list and the confirmed file list to the sub-skill. Do not draf
 Before handing over:
 
 1. **Anti-drift check.** For each factual claim in the new docs (command, path, endpoint, table, class, env var, label, number), confirm it against the source. Fix or mark a gap placeholder.
-2. **Mechanical `file:line` pass.** In the final pass re-derive every `file:line` reference with `grep -n` on the current files and compare it with the doc; fix every mismatch (edits shift lines). Do not hard-code counts that rot (test, file or endpoint counts): state "as of <date/commit>" or omit.
+2. **Mechanical `file:line` pass.** In the final pass re-derive every `file:line` reference with `grep -n` on the current files (or run `../docs-sync-auditor/scripts/check_refs.py docs/`) and compare it with the doc; fix every mismatch (edits shift lines). Do not hard-code counts that rot (test, file or endpoint counts): state "as of <date/commit>" or omit.
 3. **Cross-document consistency.** Names of entities, actors, features and endpoints are identical across README, diagrams, API docs, SRS/SDD and user guide.
 4. **Rubric.** If the deliverable is Report 3/4 ask `srs-sdd-writer` to run its rubric self-check; Review 2 forms run the cross-checks in `review2-pack-writer`. For branch (A) use the checklist below.
 5. **Handover note:** files created/changed, skills considered and skipped, with the reason, open gap placeholders, extensions or tools the user should install (e.g. `hediet.vscode-drawio`), and anything not verified.

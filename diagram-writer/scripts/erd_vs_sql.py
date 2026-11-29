@@ -127,6 +127,10 @@ def main():
     ic = '--ignore-case' in sys.argv
     sql = parse_sql(open(args[0], encoding='utf-8').read())
     erd = parse_mermaid(open(args[1], encoding='utf-8').read())
+    if not sql or not erd:
+        print(f'SQL tables: {len(sql)}; ERD entities: {len(erd)}')
+        print('ERROR: expected <schema.sql> <erd.md> with at least 1 SQL table and 1 ERD entity')
+        sys.exit(1)
     k = (lambda s: s.lower()) if ic else (lambda s: s)
     sq = {k(t): (t, c) for t, c in sql.items()}; er = {k(t): (t, c) for t, c in erd.items()}
     problems = []
