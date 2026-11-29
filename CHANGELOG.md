@@ -7,6 +7,7 @@ Format: newest first. Skills are prompts, so "breaking" means a change in behavi
 ## [1.0.0] - 2026-11-27
 
 ### Added
+- Skill `doc-review-writer`: reviews an existing document (structure, clarity, completeness, testability, audience fit) against a rubric, without modifying it by default; the repo now has 14 skills.
 - Shared `scripts/run-evals.py` (copy of the canonical file in `ai-workflow-suite`; `turns:` multi-turn convention, `--dry-run`).
 - Eval cases `postmortem-01` (no incident named: declines, writes no file) and `postmortem-02` (explicit timeline: only supplied facts, gaps marked).
 - `docs-lifecycle`: an existing flat evidence file is migrated to the module folder only after asking once.
