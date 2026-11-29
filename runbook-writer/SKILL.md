@@ -18,7 +18,7 @@ Writes the document a tired person opens at 3 a.m.: exact steps, in order, with 
 
 ## Applicability gate
 
-Before anything else, look for a deployable or operable system: deploy files, environments, an on-call or incident process, health checks. If you find none, say so, stop, and point to the troubleshooting section of `readme-writer`. Do not write a stub with placeholders only.
+Before anything else, look for a deployable or operable system: deploy files, environments, an on-call or incident process, or operational health checks (a bare `/health` route with no deploy/runtime config still fails this gate). If you find none, say so, stop, and point to the troubleshooting section of `readme-writer`. Do not write a stub with placeholders only.
 
 ## Workflow
 
