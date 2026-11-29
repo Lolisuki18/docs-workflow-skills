@@ -4,7 +4,7 @@
 Usage: python scripts/check_refs.py <docs_dir> [repo_root]
 Exit code 1 when any broken link or out-of-range file:line reference is found.
 """
-import os, re, sys
+import argparse, os, re, sys
 from pathlib import Path
 
 LINK_RE = re.compile(r'\[[^\]]+\]\((?!https?://|mailto:|#)([^)#\s]+)(?:#[^)]*)?\)')
@@ -40,11 +40,12 @@ def check_docs(docs_dir: Path, repo_root: Path) -> list[str]:
 
 
 def main() -> int:
-    if len(sys.argv) < 2:
-        print(__doc__.strip())
-        return 2
-    docs_dir = Path(sys.argv[1]).resolve()
-    repo_root = Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else find_repo_root(docs_dir)
+    ap = argparse.ArgumentParser(description='Verify relative Markdown links and backticked path:line refs inside docs/.')
+    ap.add_argument('docs_dir', help='Path to docs directory')
+    ap.add_argument('repo_root', nargs='?', help='Optional repository root (auto-detected via .git if omitted)')
+    args = ap.parse_args()
+    docs_dir = Path(args.docs_dir).resolve()
+    repo_root = Path(args.repo_root).resolve() if args.repo_root else find_repo_root(docs_dir)
     errs = check_docs(docs_dir, repo_root)
     for e in errs:
         print('FAIL', e)
