@@ -4,6 +4,22 @@ Format: newest first. Skills are prompts, so "breaking" means a change in behavi
 
 ## [Unreleased]
 
+### Changed
+- Project root rule (`docs-lifecycle` rule 9): a subfolder project uses the folder the user named as root, scopes `git log`/`git diff` to it, and omits a redundant `docs/<module>/` when the working folder is the module; routing maps list default paths for SRS/SDD, user guide, Review 2, doc review.
+- `changelog-release-notes-writer`: git commands scoped to the module path; "no tags" or 0 commits under the path writes `[Unreleased]` from code instead of stopping.
+- `check_refs.py`: `--root`, refs resolve project root, then git toplevel, then doc folder, then a unique basename; optional snippet after a ref (`path:12` (`symbol`)) warns when not near the cited line; new `test_check_refs.py`.
+- Placeholder token follows the document language (`[Needs input: ...]` English, `[Cần bổ sung: ...]` Vietnamese) in all skills, templates and `report5_stats.py`; `LI-1` in the Report 1 template is now `LI-01`.
+- `user-guide-writer`: exact UI labels may be quoted though they hold technical words; no layout/position claims without evidence; multi-role non-course form.
+- `doc-review-writer`: verdict definitions (a blocking finding means at least major revisions), a course-report check against the `pm-report-writer`/`srs-sdd-writer` templates, and `.docx` text extraction; `pm-report-writer` points to it for reviews.
+- `srs-sdd-writer`: medium mode between Lite and full; AI tools row states only what the user says.
+- `postmortem-writer`: pre-release defect (no users affected) gets a lightweight defect review instead of a refusal.
+- `diagram-writer`: states that sequence diagrams are Mermaid/PlantUML only (no `.drawio` lifeline generation).
+- `docs-sync-auditor`: re-audit docs of a changed module; notes that `check_refs.py` checks existence only.
+
+### Fixed
+- `check_review2.py`: placeholder rows no longer count as workflows (X5); a committed total must be a plain number and match its subtotals, A3 workflow count compared with A1 (X7); new `test_check_review2.py`.
+- Eight new eval cases (subfolder root, changelog 0 commits, multi-role guide, doc-review verdict, pre-release defect, Review 2 false passes, sequence drawio, medium SRS).
+
 ## [1.0.0] - 2026-11-27
 
 ### Added

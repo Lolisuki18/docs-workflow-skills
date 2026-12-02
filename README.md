@@ -36,7 +36,7 @@ Five areas:
 ## Principles
 
 - **Evidence before prose.** Skills read code, config, DB scripts, git log or supplied documents first. No invented endpoints, commands, env vars, UI labels or progress numbers.
-- **Gaps are marked, not filled:** `[Cần bổ sung: ...]`.
+- **Gaps are marked, not filled:** `[Needs input: ...]` (`[Cần bổ sung: ...]` in a Vietnamese document).
 - **Plain technical tone.** No promotional wording.
 - **Progressive disclosure.** Each `SKILL.md` stays short; templates, rubrics and conventions live in `references/` (one level deep).
 
