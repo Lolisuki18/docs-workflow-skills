@@ -35,7 +35,7 @@ def main():
     a = ap.parse_args()
     rows = list(csv.DictReader(open(a.csv_in, encoding='utf-8-sig', newline='')))
     if not rows:
-        print('NO RESULTS: the file has no rows. Report "[Cần bổ sung: chưa có kết quả chạy test]"; do not enter numbers.'); sys.exit(2)
+        print('NO RESULTS: the file has no rows. Report "[Needs input: no test run yet]" ([Needs input: ...] in Vietnamese); do not enter numbers.'); sys.exit(2)
     key = 'function' if a.unit else 'module'
     for need in (key, 'id', 'result') + (('type',) if a.unit else ()):
         if need not in rows[0]:
