@@ -11,7 +11,7 @@ Fills the four Review 2 forms with real project data and checks them against eac
 
 ## Hard rules
 
-- Real data only: repo, SRS/SDD, registration form, tests, CI, git. Never invent features, workflows, test counts, owners, dates, metrics or Pass rates. Missing -> `[Cần bổ sung: ...]`.
+- Real data only: repo, SRS/SDD, registration form, tests, CI, git. Never invent features, workflows, test counts, owners, dates, metrics or Pass rates. Missing -> `[Needs input: ...]` (`[Cần bổ sung: ...]` in a Vietnamese document).
 - The guide's example rows (F-01 Book appointment, WF-01 "Đặt và hoàn tất lịch khám", DS-01a/b, "15 features x 3 + ... = 66") are illustrations. Never copy them as content.
 - Keep each form's headings and column names exactly (see references). Remove grey guidance text and example rows from the final text.
 - **BM02 is packaging only.** The AI finding table is pasted exactly as produced (by `docs-sync-auditor` BM02 Standard Mode or by the team's own run). Never edit, merge, reword, reorder or delete a finding. This skill adds only the `Team response` column, run metadata and the summary counts.
@@ -85,10 +85,10 @@ State the arithmetic when reporting X7 and X9, e.g. `15 x 3 + 5 + 12 + 4 = 66; c
 
 ## Optional scripts (Python 3; run when forms exist as Markdown tables)
 
-- `scripts/check_review2.py --bm01 BM01.md --bm02 BM02.md --bm04 BM04.md --members N` - automates X1, X2 (word estimate), X3, X5, X6, X7, X9, X13 and part of X4/X10. `check_review2.py formula --features F --workflows W --transitions T --nfrs N --committed C` prints the minimum test-case arithmetic.
+- `scripts/check_review2.py --bm01 BM01.md --bm02 BM02.md --bm04 BM04.md --members N` - automates (placeholder workflow rows are not counted; a committed total must be a plain number that matches its subtotals) X1, X2 (word estimate), X3, X5, X6, X7, X9, X13 and part of X4/X10. `check_review2.py formula --features F --workflows W --transitions T --nfrs N --committed C` prints the minimum test-case arithmetic.
 - `scripts/bm01_pages.py BM01.pdf` (or `.docx` with LibreOffice installed) - counts the pages of sections 0-8 and exits 2 when it cannot measure.
 Report the script output verbatim in the handover; checks the scripts do not cover (X8, X11, X12, X14) stay manual.
 
 ## Handover message
 
-Forms drafted, evidence read, cross-check table (X1-X14: Pass/Fail/Not verifiable with numbers), reviewer-only fields left blank, `[Cần bổ sung]` list, file names, checklist status, and what could not be measured (e.g. page count without a renderer).
+Forms drafted, evidence read, cross-check table (X1-X14: Pass/Fail/Not verifiable with numbers), reviewer-only fields left blank, placeholder list, file names, checklist status, and what could not be measured (e.g. page count without a renderer).

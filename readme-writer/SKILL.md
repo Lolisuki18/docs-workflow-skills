@@ -60,7 +60,7 @@ Use only sections that have real content, in this order (for a new README; an ex
 6. **Project structure** - tree of the real top-level folders, one line each (from reading them).
 7. **Testing** - the real test command(s) and where results go.
 8. **Documentation** - links to files that exist (`docs/`, API docs, ADRs, diagrams).
-9. **Contributing / License** - only if files exist; otherwise omit or `[Cần bổ sung: license]`.
+9. **Contributing / License** - only if files exist; otherwise omit or `[Needs input: license]`.
 
 ### 4. Onboarding checklist (optional section when asked)
 
@@ -83,8 +83,8 @@ Examples of good and bad output: `references/examples.md`.
 - [ ] Ports and URLs match config.
 - [ ] All relative links point to existing files.
 - [ ] Existing README: its section order and wording are preserved; sections missing from the template are listed in the handover, not forced in.
-- [ ] Leftover `[Cần bổ sung: ...]` items are listed in the handover message.
+- [ ] Leftover placeholder items are listed in the handover message.
 
 ## Handover message
 
-List: file written, evidence used (files read), commands executed vs not executed, open `[Cần bổ sung]` items.
+List: file written, evidence used (files read), commands executed vs not executed, open placeholder items.
