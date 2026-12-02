@@ -73,6 +73,27 @@ def data_rows(rows):
     """Rows whose first cell is non-empty (ignore blank template rows)."""
     return [r for r in rows if r and r[0].strip()]
 
+PH_RE = re.compile(r'\[(?:Cần bổ sung|Needs input|Inferred from code)\b', re.I)
+
+def is_ph(v):
+    return not v.strip() or bool(PH_RE.search(v))
+
+def real_rows(rows):
+    '''Data rows that are not placeholder rows: the name cell (2nd cell) is empty or a placeholder,
+    the ID cell is a placeholder, or most of the non-ID cells are placeholders/empty.'''
+    out = []
+    for r in data_rows(rows):
+        rest = r[1:] or r
+        name = r[1] if len(r) > 1 else r[0]
+        if is_ph(name) or PH_RE.search(r[0]) or sum(1 for c in rest if is_ph(c)) * 2 > len(rest):
+            continue
+        out.append(r)
+    return out
+
+def plain_int(s):
+    s = (s or '').strip().strip('*')
+    return int(s) if re.fullmatch(r'\d+', s) else None
+
 def num(s):
     m = re.search(r'-?\d+(?:\.\d+)?', s or '')
     return float(m.group()) if m else None
@@ -119,7 +140,6 @@ def check_bm01(path, members):
             hdr = [h.lower() for h in t[0][0]]
             oi = next((i for i, h in enumerate(hdr) if h.startswith('owner')), None)
             if oi is not None:
-                is_ph = lambda v: not v.strip() or bool(re.search(r'\[(?:Cần bổ sung|Needs input|Inferred from code)\b', v, re.I))
                 empty = [r[0] for r in rows if oi >= len(r) or is_ph(r[oi])]
                 rec('X3', 'PASS' if not empty else 'FAIL', f'section 3 owners present' if not empty else f'section 3 rows without owner: {empty}')
     b7 = find_section(secs, r'^7\.\s*Non-Functional')
@@ -133,12 +153,13 @@ def check_bm01(path, members):
     a1 = find_section(secs, r'A1\.?\s*Main Workflows')
     wf_count = None
     if a1 is not None:
-        t = tables(a1); rows = data_rows(t[0][1]) if t else []
+        t = tables(a1); all_rows = data_rows(t[0][1]) if t else []
+        rows = real_rows(all_rows)
         wf_count = len(rows)
-        if members: rec('X5', 'PASS' if wf_count >= members else 'FAIL', f'A1: {wf_count} workflows for {members} members (min = members)')
+        skipped = len(all_rows) - wf_count
+        if members: rec('X5', 'PASS' if wf_count >= members else 'FAIL', f'A1: {wf_count} real workflows for {members} members (min = members); {skipped} placeholder row(s) not counted')
         hdr = [h.lower() for h in t[0][0]] if t else []
         if 'owner' in hdr:
-            is_ph = lambda v: not v.strip() or bool(re.search(r'\[(?:Cần bổ sung|Needs input|Inferred from code)\b', v, re.I))
             oi = hdr.index('owner'); owners = [r[oi].strip() for r in rows if oi < len(r)]
             real_owners = [o for o in owners if not is_ph(o)]
             rec('X5', 'PASS' if len(real_owners) == len(rows) and rows else 'FAIL', 'every workflow has one owner' if len(real_owners) == len(rows) and rows else 'workflow without owner')
@@ -149,22 +170,37 @@ def check_bm01(path, members):
     if a3 is not None:
         t = tables(a3)
         if t:
-            sub = {r[0].lower(): num(r[3]) if len(r) > 3 else None for r in t[0][1] if r}
-            cnt = {r[0].lower(): num(r[1]) if len(r) > 1 else None for r in t[0][1] if r}
+            raw = {r[0].lower(): r for r in t[0][1] if r}
+            sub = {k: plain_int(v[3]) if len(v) > 3 else None for k, v in raw.items()}
+            cnt = {k: plain_int(v[1]) if len(v) > 1 else None for k, v in raw.items()}
+            mins = {k: plain_int(v[2]) if len(v) > 2 else None for k, v in raw.items()}
             def g(prefix, d):
                 return next((v for k, v in d.items() if k.startswith(prefix)), None)
             f, w, tr, n = (g('mandatory', cnt), g('main workflows', cnt), g('state', cnt), g('agreed', cnt))
             tot = g('committed total', sub)
-            if None not in (f, w, tr, n):
+            tot_cell = next((v for k, v in raw.items() if k.startswith('committed total')), [])
+            if tot is None:
+                tot = g('committed total', cnt)
+            texts = [c for c in tot_cell[1:] if c.strip() and not is_ph(c)]
+            if tot is None and texts:
+                rec('X7', 'FAIL', f'committed total is not a plain number: {texts}')
+            elif None not in (f, w, tr, n):
                 need = min_tests(int(f), int(w), int(tr), int(n))
                 rec('X7', 'PASS' if tot is not None and tot >= need else 'FAIL',
                     f'A3 minimum = 3x{int(f)} + {int(w)} + {int(tr)} + {int(n)} = {need}; committed total {int(tot) if tot is not None else None}')
+                parts = [v for k, v in sub.items() if not k.startswith('committed')]
+                if parts and None not in parts and tot is not None and sum(parts) != tot:
+                    rec('X7', 'WARN', f'committed total {tot} differs from the sum of subtotals {sum(parts)} (fine only if extra tests are intended)')
+                bad = [k for k in raw if not k.startswith('committed') and None not in (cnt[k], mins[k], sub[k]) and cnt[k] * mins[k] != sub[k]]
+                if bad: rec('X7', 'FAIL', f'subtotal != count x minimum for: {bad}')
+                if wf_count is not None and int(w) != wf_count:
+                    rec('X7', 'WARN', f'A3 counts {int(w)} main workflows but A1 has {wf_count} real workflows')
             else:
                 rec('X7', 'WARN', 'A3 counts incomplete; cannot compute the minimum')
     # A2 demo scenarios per workflow
     a2 = find_section(secs, r'A2\.?\s*Demo Scenarios')
     if a2 is not None and wf_count:
-        t = tables(a2); rows = data_rows(t[0][1]) if t else []
+        t = tables(a2); rows = real_rows(t[0][1]) if t else []
         hdr = [h.lower() for h in t[0][0]] if t else []
         if 'type' in hdr and 'workflow' in hdr:
             ti, wi = hdr.index('type'), hdr.index('workflow'); by = {}
@@ -187,7 +223,6 @@ def check_bm02(path, bm01_text):
     ri = next((i for i, h in enumerate(hdr) if h.startswith('team response')), None)
     if si is None or ri is None:
         rec('X1', 'FAIL', 'BM02 section 3 table missing Severity or Team response column'); return
-    is_ph = lambda v: not v.strip() or bool(re.search(r'\[(?:Cần bổ sung|Needs input|Inferred from code)\b', v, re.I))
     no_resp = [r[0] for r in rows if is_ph(r[ri])]
     rec('X13', 'PASS' if not no_resp else 'FAIL', 'every finding has a Team response' if not no_resp else f'findings without Team response: {no_resp}')
     need = [r[0] for r in rows if r[si].strip().lower() == 'high' and re.match(r'(kept|planned)', r[ri].strip(), re.I)]
@@ -248,7 +283,6 @@ def check_bm04(path):
         if t:
             hdr = [h.lower() for h in t[0][0]]; ai = next((i for i, h in enumerate(hdr) if h.startswith('agreed')), None)
             if ai is not None:
-                is_ph = lambda v: not v.strip() or bool(re.search(r'\[(?:Cần bổ sung|Needs input|Inferred from code)\b', v, re.I))
                 empty = [r[0] for r in t[0][1] if r and ai < len(r) and is_ph(r[ai])]
                 rec('X10', 'PASS' if not empty else 'WARN', 'agreed thresholds filled (verify they are not below the minimums)' if not empty else f'agreed threshold empty for: {empty}')
 
