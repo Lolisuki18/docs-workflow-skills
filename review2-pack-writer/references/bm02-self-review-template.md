@@ -19,7 +19,7 @@ This skill packages; it does not produce or alter findings. The run itself is do
 | Version | |
 | Date | |
 
-Fill `Repository tag / commit` from git (`git rev-parse HEAD`, `git tag --points-at HEAD`). AI tool/model and run date from the actual run; unknown -> `[Cần bổ sung]`.
+Fill `Repository tag / commit` from git (`git rev-parse HEAD`, `git tag --points-at HEAD`). AI tool/model and run date from the actual run; unknown -> `[Needs input]`.
 
 ## 2. Standard Prompt
 Insert the prompt **verbatim** from `docs-sync-auditor/references/bm02-standard-prompt.md` (between the BEGIN/END markers). Do not modify it.

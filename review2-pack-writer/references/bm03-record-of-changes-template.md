@@ -27,7 +27,7 @@ Procedure:
 1. Compare the current registration form with the proposed one section by section (the user provides both). List each difference as a row: quote the current text, the proposed text, one reason from the accepted list with a pointer to evidence (Review 1 minutes, issue, commit).
 2. Do not change project code or title.
 3. Verify consistency with SRS, SDD and BM01 sections 1, 6, 7.
-4. Never invent a reason; unknown -> `[Cần bổ sung: reason]`.
+4. Never invent a reason; unknown -> `[Needs input: reason]`.
 
 ## 3. Decision at Review 2 (completed by reviewers)
 | No. | Decision (Accepted / Adjusted / Rejected) | Reviewer note |
