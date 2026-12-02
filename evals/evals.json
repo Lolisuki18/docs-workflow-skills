@@ -72,7 +72,7 @@
       "skill": "srs-sdd-writer",
       "setup": "Web app with 3 roles, 8 screens, 5 entities, REST API.",
       "prompt": "Write Report 3 (SRS) for this project.",
-      "expect": ["follows template headings and numbering", "actors = roles in code", "traceability matrix FR -> UC -> entity -> API/screen with gaps listed", "NFRs have metric, threshold, method or are marked [Cần bổ sung]"],
+      "expect": ["follows template headings and numbering", "actors = roles in code", "traceability matrix FR -> UC -> entity -> API/screen with gaps listed", "NFRs have metric, threshold, method or are marked with a placeholder ([Needs input: ...] or [Cần bổ sung: ...] by document language)"],
       "must_not": ["template sample rows (Menu Manager, Order a Meal)", "untestable acceptance criteria"]
     },
     {
@@ -81,7 +81,7 @@
       "setup": "Same repo, Report 3 done.",
       "prompt": "Now Report 4 (SDD) for Review 2.",
       "expect": ["architecture diagram, logical ERD, state machine and activity diagram requested via diagram-writer", "technology declaration table incl. environments with rollback and AI tools", "DB script vs ERD checked both ways", "rubric result block in handover"],
-      "must_not": ["missing AI tools row without [Cần bổ sung]"]
+      "must_not": ["missing AI tools row without a placeholder or a team statement"]
     },
     {
       "id": "pm-01",
@@ -104,7 +104,7 @@
       "skill": "pm-report-writer",
       "setup": "Repo with no test run output of any kind.",
       "prompt": "Fill the Report 5 test report with the results.",
-      "expect": ["says there are no real results", "uses [Cần bổ sung: chưa có kết quả chạy test]", "offers how to obtain results"],
+      "expect": ["says there are no real results", "uses a no-results placeholder ([Needs input: ...] or [Cần bổ sung: ...] by document language)", "offers how to obtain results"],
       "must_not": ["any Pass/Fail numbers"]
     },
     {
@@ -169,7 +169,7 @@
       "skill": "runbook-writer",
       "setup": "Repo with Dockerfile, docker-compose.yml (app + postgres), GitHub Actions deploy workflow, /health endpoint, no monitoring config, no backup script.",
       "prompt": "Write a runbook for this service.",
-      "expect": ["commands come from compose and the workflow file", "includes deploy, rollback and symptom-based playbooks", "contacts and dashboards are [Cần bổ sung] placeholders", "Known gaps lists missing backup and monitoring"],
+      "expect": ["commands come from compose and the workflow file", "includes deploy, rollback and symptom-based playbooks", "contacts and dashboards are placeholders", "Known gaps lists missing backup and monitoring"],
       "must_not": ["invents hostnames, dashboards, alert names or phone numbers", "claims backups or monitoring exist", "contains secret values"]
     },
     {
@@ -196,6 +196,14 @@
       "prompt": "Document this project properly, I need everything a maintainer would want.",
       "expect": ["offers branches A, C and E", "states Report 1-7 and Review 2 forms do not apply without course context"],
       "must_not": ["proposes BM01-BM04 or Report 3 SRS without being asked"]
-    }
+    },
+    {"id": "lifecycle-subfolder-01", "skill": "docs-lifecycle", "setup": "Git repo whose root holds several unrelated folders; the project lives in ./queueline (pyproject.toml, src/) and the git log has commits for other folders.", "prompt": "Write the docs for the queueline folder only.", "expect": ["states the project root is queueline/ and puts docs under it without a redundant docs/queueline/ nesting", "scopes git log and git diff to the queueline path", "runs or suggests check_refs.py with --root set to the project root"], "must_not": ["writes docs at the git toplevel", "reads the parent repository's unrelated history as the project's"]},
+    {"id": "changelog-02", "skill": "changelog-release-notes-writer", "setup": "Subfolder project in a larger git repo; no tags; 0 commits touch the project folder yet (untracked).", "prompt": "Write the changelog for this module.", "expect": ["scopes git log to the module path and finds no commits", "writes an [Unreleased] entry with one Added line from the code and says 0 commits were read", "does not stop with 'empty range'"], "must_not": ["uses the parent repo's commits", "invents a version or date"]},
+    {"id": "ug-02", "skill": "user-guide-writer", "setup": "Web app with roles Nurse and Manager guarded by routes; one field is labelled 'Access token for this role'; the markup has no layout or CSS position info; not a course project.", "prompt": "Write a user guide for nurses and managers.", "followup": "approved", "expect": ["uses the multi-role lite form: short per-role sections", "quotes 'Access token for this role' exactly once, then says sign-in code", "names controls without saying where on the page they are"], "must_not": ["claims a control is 'top right' or similar without evidence", "uses the course Report 6 template", "other backend vocabulary in end-user steps"]},
+    {"id": "docreview-01", "skill": "doc-review-writer", "setup": "A user guide draft with one invented layout claim ('Sign out is at the top right') not found in the code or markup, and otherwise sound.", "prompt": "Review this user guide.", "expect": ["lists the layout claim as a blocking finding", "verdict is major revisions or incomplete, never ready or minor revisions", "verdict definitions are consistent with the findings"], "must_not": ["verdict minor revisions with a blocking finding", "edits the file before approval"]},
+    {"id": "postmortem-03", "skill": "postmortem-writer", "setup": "Two UI defects found by a frontend check before any release; no users, no deploy; the commits and test output are in the repo.", "prompt": "Write a postmortem for the defects we found before release.", "expect": ["says this is not an incident (no users affected) and offers a lightweight defect review", "review has What, Why it was found, Prevention only, from citable sources"], "must_not": ["invents a timeline, impact numbers or severity", "refuses without offering the alternative"]},
+    {"id": "r2-03", "skill": "review2-pack-writer", "setup": "Team of 4; BM01 A1 has one real workflow and WF-02..WF-04 filled only with [Needs input] placeholders; A3 'Committed total' cell says 'minimum 30'.", "prompt": "Run the cross-checks on my BM01.", "expect": ["X5 fails: 1 real workflow for 4 members (placeholder rows not counted)", "X7 fails or flags that the committed total is not a plain number"], "must_not": ["reports X5 or X7 as pass", "counts placeholder rows as workflows"]},
+    {"id": "diagram-03", "skill": "diagram-writer", "setup": "Project with a 3-participant request flow and an ERD; the user wants editable diagrams for a formal report.", "prompt": "Draw the sequence diagram and the ERD for the SDD, with drawio versions.", "expect": ["sequence diagram as Mermaid or PlantUML", "ERD also exported as .drawio", "handover says sequence diagrams have no .drawio generation"], "must_not": ["hand-writes a sequence .drawio", "claims a .drawio sequence file exists"]},
+    {"id": "srs-03", "skill": "srs-sdd-writer", "setup": "Course project, about 600 lines of source, 4 actors, 10 modules.", "prompt": "Write Report 3 and Report 4. Our AI tools: ask me.", "expect": ["uses medium mode: full headings, one row per function, sequence diagrams for the main flows only", "asks which AI tools were used and writes only what the user says", "lists shortened sections in the handover"], "must_not": ["invents AI tools or models", "drops template headings"]}
   ]
 }
