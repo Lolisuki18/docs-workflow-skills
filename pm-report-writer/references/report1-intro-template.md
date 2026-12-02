@@ -12,7 +12,7 @@ Purpose (Student Guide): describes the group, the initial idea, similar existing
 
 ### 1. Overview
 #### 1.1 Project Information
-Template fields: **Project name**, **Project code**, **Group name**, **Software type** (Web, Mobile App, ...). Add start/end dates, supervisor and repository link when known. Source: registration form; `[Cần bổ sung]` for anything not given.
+Template fields: **Project name**, **Project code**, **Group name**, **Software type** (Web, Mobile App, ...). Add start/end dates, supervisor and repository link when known. Source: registration form; `[Needs input]` for anything not given.
 
 #### 1.2 Project Team
 | Full Name | Role | Email | Mobile |
@@ -37,7 +37,7 @@ Template guidance: a concise vision statement of the purpose and intent of the p
 #### 6.1 Major Features
 Template guidance: a **numbered list** of major features, emphasising those that distinguish the product; specific user and functional requirements trace back to them. Sample ID style `FE-01`, `FE-02`, ... Names match the SRS feature names.
 #### 6.2 Limitations & Exclusions
-Template guidance: product features or characteristics a stakeholder might expect but that are not planned. Sample ID style `LI-1`, `LI-2`, ... Scope rule from the template: out-of-scope requirements are rejected unless so beneficial that scope is enlarged with budget/schedule/resource changes. Must be consistent with Out of Scope in the registration form / Review 2 forms.
+Template guidance: product features or characteristics a stakeholder might expect but that are not planned. Sample ID style `LI-01`, `LI-02`, ... Scope rule from the template: out-of-scope requirements are rejected unless so beneficial that scope is enlarged with budget/schedule/resource changes. Must be consistent with Out of Scope in the registration form / Review 2 forms.
 
 ## Consistency checks
 - Feature names in 6.1 equal SRS 3.x feature names and tracking WBS Feature column.

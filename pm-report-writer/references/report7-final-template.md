@@ -34,4 +34,4 @@ Parts I-VI do **not** include a separate Record of Changes section in the templa
 2. Copy content from the *current* source documents; do not re-write or "improve" facts. Update only cross-references, numbering and the front matter.
 3. Build Definition and Acronyms from the merged text.
 4. Verify consistency: team table (Part I) = responsibility matrix (Part II); feature names equal across III, WBS and VI; Part V numbers equal the Report 5 files; Part VI deliverable list equals the real final package contents.
-5. Anything missing -> `[Cần bổ sung: ...]` (list in handover).
+5. Anything missing -> `[Needs input: ...]` (list in handover).

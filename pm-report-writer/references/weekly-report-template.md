@@ -32,7 +32,7 @@ Tasks worked on during the week. Status values in the template: `Pending`, `In P
 1. Week range: from the user or the semester calendar; use Monday-Sunday only if the team's calendar says so.
 2. Section I from `git log --since=<start> --until=<end>` (authors, subjects, merged PRs), closed/open issues, tracking sheet changes. Group commits by task; `In-charge` = commit/PR author mapped to the team's member codes (ask if mapping unknown). Status from the tracker/PR state, not from guessing.
 3. Section II from open issues/blockers the user reports and Issues sheet rows.
-4. Section III from backlog items planned for next week (WBS `Planned` iteration) and the user's plan. Deadlines are real dates or `[Cần bổ sung]`.
+4. Section III from backlog items planned for next week (WBS `Planned` iteration) and the user's plan. Deadlines are real dates or `[Needs input]`.
 5. Section IV from notes the user supplies.
 6. Never pad rows or invent tasks to make the week look full. An empty section is allowed: write `None this week` only if the user confirms.
 

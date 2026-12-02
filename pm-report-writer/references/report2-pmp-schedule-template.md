@@ -12,7 +12,7 @@ Extracted from `Report2_Project Management Plan.docx` and `Report2_Sample Projec
 #### 1.1 Scope & Estimation
 | # | WBS Item | Complexity | Est. Effort (man-days) |
 |---|---|---|---|
-Hierarchical numbering: feature `1`, functions `1.1`, `1.2`. Feature effort = sum of its functions (template: Feature 1 = 21 with 4 + 7 + ... ). Complexity: Simple / Medium / Complex using the thresholds in `report3-tracking-template.md`. Effort values come from the team's estimate; never fabricate - `[Cần bổ sung: estimate]`.
+Hierarchical numbering: feature `1`, functions `1.1`, `1.2`. Feature effort = sum of its functions (template: Feature 1 = 21 with 4 + 7 + ... ). Complexity: Simple / Medium / Complex using the thresholds in `report3-tracking-template.md`. Effort values come from the team's estimate; never fabricate - `[Needs input: estimate]`.
 
 #### 1.2 Project Objectives
 | # | Testing Stage | Test Coverage | No. of Defects | % of Defect | Notes |

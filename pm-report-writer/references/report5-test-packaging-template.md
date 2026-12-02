@@ -13,7 +13,7 @@ Milestones: Week 5 delivers the Test Documentation except Test Cases and Test Re
 ## Packaging rules (read first)
 
 - **Package only.** Do not write or redesign test cases or the QA process. Read real outputs: test runner reports (JUnit/xUnit/TRX/pytest/jest, etc.), CI artifacts, coverage reports, existing QA spreadsheets.
-- **Never invent Pass/Fail numbers**, dates, testers, test IDs or LOC. If no real run exists: `[Cần bổ sung: chưa có kết quả chạy test cho <module>]` and leave result cells empty/`Pending` as in the template; counts of Passed/Failed are not typed.
+- **Never invent Pass/Fail numbers**, dates, testers, test IDs or LOC. If no real run exists: `[Needs input: no test run yet for <module>]` and leave result cells empty/`Pending` as in the template; counts of Passed/Failed are not typed.
 - Counts are computed from the actual result rows; show the source file for every sheet.
 - Map each result to a function/feature using the real test names/paths. A result that cannot be mapped is listed under "Unmapped results", not forced into a sheet.
 - Result vocabulary (Test Report): `Passed`, `Failed`, `Pending`, `N/A`. Unit test: `Passed`, `Failed`, `Untested`, with type `N`ormal / `A`bnormal / `B`oundary.
@@ -89,6 +89,6 @@ Compute LOC from the real source only.
 1. Locate real results; list files used. If none -> report and stop; do not fabricate.
 2. Parse results into rows: ID/name, function/feature, result, date (from the run), tester (who ran or `CI`).
 3. Fill Test Statistics / Statistics via the formulas above from the counted rows.
-4. Fill document parts (II.1-II.3, 3.x) from config/manifests/schedule; unknown -> `[Cần bổ sung]`.
+4. Fill document parts (II.1-II.3, 3.x) from config/manifests/schedule; unknown -> `[Needs input]`.
 5. Output Markdown tables or CSV per sheet (`report5-<sheet>.csv`) for pasting into the original files.
 6. Verify: Passed + Failed + Pending + N/A = Number of TCs per module; totals equal the sum of modules; coverage percentages recomputed.
