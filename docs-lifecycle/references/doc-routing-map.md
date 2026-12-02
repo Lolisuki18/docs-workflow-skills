@@ -18,6 +18,7 @@ Branches (B) and (D) (course SEP490 / SWP490) are in `doc-routing-map-course.md`
 | User intent | Skill | Output |
 |---|---|---|
 | "Are docs still accurate", "docs lệch code", after a large diff | `docs-sync-auditor` (default mode) | discrepancy table, read-only |
+| "Review this doc", "is this README clear", "critique my spec" (quality, not code drift) | `doc-review-writer` | review in chat, read-only; a file only when asked: `docs/<module>/reviews/<doc>-review.md` |
 | "Run the BM02 self-review", "chạy prompt rà soát SRS/SDD" | `docs-sync-auditor` (BM02 Standard Mode) | raw AI finding table for BM02 |
 
 ## Branch (E) - Release and operations docs
