@@ -33,7 +33,7 @@ Evidence: `path/File.java`, `db/migrations/001_init.sql`
 - Size limits: sequence <= 6 participants and ~20 messages; flowchart/activity <= ~15 nodes; ERD <= ~12 entities (split by module otherwise).
 - Direction: `TD` for processes, `LR` for architecture/pipelines.
 - One comment line `%% Evidence: <files>` at top is allowed and encouraged.
-- Unknown element -> do not draw it; note `%% TODO [Cần bổ sung: ...]`.
+- Unknown element -> do not draw it; note `%% TODO [Needs input: ...]`.
 
 ## 3. Per type
 
