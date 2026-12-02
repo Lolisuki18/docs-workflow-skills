@@ -46,7 +46,7 @@ Extract verifiable claims from each doc, with `file:line`:
 | CHANGELOG / notes | version/tag, commit SHAs, test counts/commands (note snapshot date vs HEAD) |
 
 ### 3. Verify against code
-For each claim find the source (grep, read, parse manifests, read migrations). Classify: **Match**, **Mismatch**, **Missing in docs** (code feature undocumented), **Missing in code** (documented, not found), **Not verifiable**. Optionally run `scripts/check_refs.py <docs_dir> [repo_root]` to mechanically verify relative links and `file:line` ranges.
+For each claim find the source (grep, read, parse manifests, read migrations). Classify: **Match**, **Mismatch**, **Missing in docs** (code feature undocumented), **Missing in code** (documented, not found), **Not verifiable**. Optionally run `scripts/check_refs.py <docs_dir> --root <project root>` to mechanically verify relative links and `file:line` ranges (it only checks the line exists; a quoted snippet after a ref is also checked, so judge cited lines by reading). Docs of a module changed since the last audit should be re-audited.
 
 ### 4. Severity
 
@@ -85,7 +85,7 @@ Purpose: produce the raw finding table that goes into BM02 section 3.
    - Anything that cannot be verified from the repository must be **declared explicitly** as "cannot be verified from the repository" with the reason - not guessed and not silently dropped.
    - Read-only: change no file. Do not auto-fix findings.
    - IDs follow `SR-01`, `SR-02`, ...
-5. Record run metadata for BM02 section 1: AI tool and model (if known to you; otherwise `[Cần bổ sung: model]`), run date, repo tag/commit (read from git), registration form version used.
+5. Record run metadata for BM02 section 1: AI tool and model (if known to you; otherwise `[Needs input: model]`), run date, repo tag/commit (read from git), registration form version used.
 6. After the run, offer (do not do) the follow-ups: team responses (`Fixed (commit)` / `Kept (reason)` / `Planned (owner, due)`), and copying High findings marked Kept/Planned to BM01 section 5 - this belongs to `review2-pack-writer`.
 
 ## Self-check before handover
