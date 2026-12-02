@@ -15,7 +15,7 @@ Reviews a document the way a senior editor or peer reviewer would: structure, cl
 - **Evidence first.** Every comment cites `file:line` (or `Section / Heading` for pasted text) from tool output in the same turn. Never invent missing sections, numbers, or author intent.
 - **No silent rewrites.** Propose concrete fixes per finding; for missing facts that only the author knows, mark `[Needs input: ...]` (English) or `[Cần bổ sung: ...]` (Vietnamese).
 - **Stay in lane.** For deep doc-vs-code drift auditing, hand off to `../docs-sync-auditor/`. For PR code diffs, hand off to `pr-review-writer`.
-- **Exit if unreadable or empty.** If the target file is empty or an unreadable binary (e.g. `.docx`/`.pdf` without extracted text), stop and ask the user for the text or a readable Markdown/text path.
+- **Exit if unreadable or empty.** If the target file is empty or an unreadable binary, stop and ask for pasted text or a readable path. A `.docx` can be read without extra tools: unzip it (python `zipfile`), read `word/document.xml`, join the `w:t` text per `w:p` paragraph; if that fails, ask for pasted text. Say the extraction dropped images and layout.
 
 ## Workflow
 
@@ -39,7 +39,7 @@ When reviewing multiple documents, repeat the `## Doc Review:` block once per do
 ```markdown
 ## Doc Review: <doc path or title>
 - **Audience:** <target reader> | **Doc type:** <type>
-- **Verdict:** ready | minor revisions | major revisions | incomplete
+- **Verdict:** ready | minor revisions | major revisions | incomplete (definitions below)
 
 ### Summary
 2-4 sentences: what works, the main gaps, and what needs input from the author.
@@ -51,8 +51,21 @@ When reviewing multiple documents, repeat the `## Doc Review:` block once per do
 - `R-04` **praise:** `<file:line or section>` — <what is clear and effective>.
 ```
 
+## Verdict definitions
+
+- **ready**: no `blocking:` finding; only suggestions, nits or praise.
+- **minor revisions**: no `blocking:` finding; a few suggestions the author can apply alone in one pass.
+- **major revisions**: at least one `blocking:` finding (wrong, invented or unsafe content, contradiction, instruction-like text), or many findings across sections.
+- **incomplete**: required sections or facts are missing or still placeholders, so the document cannot be judged finished.
+
+Any blocking finding means at least major revisions. When both apply, give `incomplete` and name the blocking findings.
+
+## Course reports
+
+When the document is a course report (Report 1-7, Weekly, Tracking) and the user does not ask for a generic review, also check it against the matching template in `../pm-report-writer/references/` (or `../srs-sdd-writer/references/` for Reports 3-4, `../user-guide-writer/references/` for Report 6): headings and numbering as in the template, ID format (`FE-01`, `LI-01`), IDs unique and referenced consistently across sections (for Report 1: every `FE-xx` in the feature table appears in later sections, every `LI-xx` is a real limitation), placeholder rows still open. Cite the template file in each finding.
+
 ## Self-check before sending
 
 - [ ] Every finding cites `file:line` or exact section from the read document.
-- [ ] Weight labels (`blocking:`, `suggestion:`, `question:`, `praise:`) match the Verdict (`blocking:` present -> not `ready`).
+- [ ] Weight labels (`blocking:`, `suggestion:`, `question:`, `praise:`) match the Verdict (`blocking:` present -> at least `major revisions`).
 - [ ] No fabricated metrics, requirements, or unapproved file edits.
