@@ -57,7 +57,7 @@ Diagrams are stored as source code (Mermaid or PlantUML) in the repo (e.g. `docs
 
 ## Technology Declaration (Review 2)
 
-Fill from manifests, Docker/CI/deploy config and the team's statements. Missing -> `[Cần bổ sung: ...]`.
+Fill from manifests, Docker/CI/deploy config and the team's statements. Missing -> `[Needs input: ...]`.
 
 | Group | What to declare | Evidence |
 |---|---|---|
@@ -65,7 +65,7 @@ Fill from manifests, Docker/CI/deploy config and the team's statements. Missing 
 | Development technology | Front-end, Back-end, Mobile, Database - each **with version** | manifests, Dockerfile |
 | Source code and DevOps | Platform (GitHub, GitLab, Azure DevOps), CI/CD, branching rules | CI files, repo settings |
 | Deployment environments | Dev, staging, production; where deployed; how to deploy; **how to roll back** | compose/IaC/deploy scripts, runbook |
-| AI tools | Tool, model, and stages used (specification, design, code, testing, review) | team statement; `[Cần bổ sung]` if unknown |
+| AI tools | Tool, model, and stages used (specification, design, code, testing, review) | team statement; `[Needs input]` if unknown |
 
 AI declaration is mandatory under the AI-use rules: tools, models and stages must be stated in Report 4.
 

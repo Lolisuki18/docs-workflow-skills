@@ -11,7 +11,7 @@
 
 Final mark = OGA x 50% + TDA x 50%, scale 0-10, one decimal place.
 
-The per-criterion scoring detail is in the course syllabus ("Assessment Matrix" sheet), which was **not** among the provided files. `[Cần bổ sung: Assessment Matrix của Syllabus]` - this rubric therefore is a **self-check derived from the templates, the Review 2 guide and the BM02 standard prompt**, not the official marking sheet. Do not present it as official scores.
+The per-criterion scoring detail is in the course syllabus ("Assessment Matrix" sheet), which was **not** among the provided files. `[Needs input: Assessment Matrix of the Syllabus]` - this rubric therefore is a **self-check derived from the templates, the Review 2 guide and the BM02 standard prompt**, not the official marking sheet. Do not present it as official scores.
 
 ## How to run
 
@@ -47,7 +47,7 @@ For every item mark **Pass / Fail / Not verifiable**, add evidence (`doc:line` v
 ## D. Cross-document
 - [ ] Identical names across Report 1/2/3/4/5/6 and the code.
 - [ ] Report 3 features appear in the Project Tracking WBS; Report 5 test cases reference FRs.
-- [ ] Every claim has a source or is marked `[Cần bổ sung]`.
+- [ ] Every claim has a source or is marked `[Needs input]`.
 
 ## E. Style
 - [ ] Sentences state facts and requirements; no promotional wording.
@@ -59,5 +59,5 @@ For every item mark **Pass / Fail / Not verifiable**, add evidence (`doc:line` v
 Rubric result: A x/y, B x/y, C x/y, D x/y, E x/y
 Fail: <items with evidence>
 Not verifiable: <items with reason>
-Open [Cần bổ sung]: <list>
+Open [Needs input]: <list>
 ```
